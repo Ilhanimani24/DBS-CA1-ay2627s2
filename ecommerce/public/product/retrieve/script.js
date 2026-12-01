@@ -1,9 +1,6 @@
 let allProducts = [];
 
 document.addEventListener("DOMContentLoaded", () => {
-  const username = localStorage.getItem("username") || "User";
-  document.getElementById("navUsername").textContent = username;
-
   const token = localStorage.getItem("token");
   if (!token) {
     window.location.href = "/auth/login";
@@ -119,10 +116,6 @@ function goToReview(productId, productName) {
   window.location.href = "/review/create";
 }
 
-function logout() {
-  localStorage.clear();
-  window.location.href = "/auth/login";
-}
 
 function showError(msg) {
   const el = document.getElementById("message");

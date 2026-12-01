@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write a Review · HydroMax Shop</title>
+  <link rel="stylesheet" href="/product/retrieve/style.css">
+  <link rel="stylesheet" href="/review/review.css">
+  <script type="module" src="/review/create/script.js"></script>
+  <link rel="stylesheet" href="/shared/navbar.css">
+  <script defer src="/shared/navbar.js"></script>
+</head>
+<body>
+  <nav class="navbar" aria-label="Shop"></nav>
+  <header class="page-header"><h1>Write a Review</h1></header>
+  <main class="main-content review-layout">
+    <p class="review-status" id="status" role="status">Loading products…</p>
+    <form class="review-form review-panel" id="reviewForm">
+      <label>Product <select id="product" required><option value="">Choose a product</option></select></label>
+      <label>Rating <select id="rating" required>
+        <option value="">Choose a rating</option>
+        <option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option>
+        <option value="4">4 stars</option><option value="5">5 stars</option>
+      </select></label>
+      <label>Review text <textarea id="reviewText" rows="5" required></textarea></label>
+      <button id="submitReview" class="btn-review" disabled>Post review</button>
+    </form>
+  </main>
+</body>
+</html>
