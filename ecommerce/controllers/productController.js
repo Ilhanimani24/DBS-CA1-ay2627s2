@@ -13,7 +13,8 @@ const getAllProducts = async (req, res) => {
 const getProductById = async (req, res) => {
   try {
     const { id } = req.params;
-    const data = await productModel.getProductWithReviews(id);
+    // Pass the viewer's ID so each discussion opens with the correct Reply and Delete controls.
+    const data = await productModel.getProductWithReviews(id, req.user.id);
     if (!data.product) {
       return res.status(404).json({ success: false, message: "Product not found." });
     }
