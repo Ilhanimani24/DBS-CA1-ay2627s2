@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>All Products – HydroMax Shop</title>
   <link rel="stylesheet" href="/product/retrieve/style.css"/>
+  <link rel="stylesheet" href="/product/retrieve/detail.css"/>
   <link rel="stylesheet" href="/shared/navbar.css">
   <script defer src="/shared/navbar.js"></script>
 </head>
@@ -15,13 +16,13 @@
   <!-- Page Header -->
   <div class="page-header">
     <div class="page-header-inner">
-      <h1>Our Products</h1>
-      <p>Discover our range of premium stainless steel bottles</p>
+      <h1 id="pageTitle">Our Products</h1>
+      <p id="pageSubtitle">Discover our range of premium stainless steel bottles</p>
     </div>
   </div>
 
   <!-- Main Content -->
-  <main class="main-content">
+  <main class="main-content" id="catalog">
 
     <!-- Search & Filter Bar -->
     <div class="filter-bar">
@@ -70,6 +71,46 @@
     </div>
 
   </main>
+
+  <!-- The catalog and product details share this page. An id in the URL selects this view. -->
+  <main class="main-content product-detail" id="productDetail" hidden>
+    <a href="/product/retrieve/" class="back-link">← All products</a>
+    <p id="detailStatus" role="status">Loading product…</p>
+    <section id="productInfo" hidden>
+      <p id="description"></p>
+      <div class="discussion-heading">
+        <h2 id="reviewCount">Reviews</h2>
+        <button type="button" class="btn-review" id="writeReview">Write a Review</button>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <!-- detail.js clones this template once per review so each thread has its own form and status. -->
+  <template id="discussionTemplate">
+    <article class="discussion">
+      <header class="review-heading">
+        <h3 class="reviewer"></h3>
+        <span class="stars"></span>
+        <small class="last-updated"></small>
+      </header>
+      <p class="review-content"></p>
+      <h4 class="comment-count"></h4>
+      <ol class="comment-list"></ol>
+      <p class="author-note" hidden>You can reply to other members on your review.</p>
+      <form class="comment-form">
+        <label>
+          <span class="comment-label">Add a comment</span>
+          <textarea rows="2" required></textarea>
+        </label>
+        <div class="comment-actions">
+          <button class="btn-review" type="submit">Post comment</button>
+          <button class="text-action cancel-reply" type="button" hidden>Cancel reply</button>
+        </div>
+      </form>
+      <p class="comment-status" role="status"></p>
+    </article>
+  </template>
 
   <footer class="footer">
     <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>

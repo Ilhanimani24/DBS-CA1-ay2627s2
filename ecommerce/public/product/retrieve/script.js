@@ -1,35 +1,26 @@
 let allProducts = [];
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const token = localStorage.getItem("token");
   if (!token) {
     window.location.href = "/auth/login";
     return;
   }
-  loadProducts();
+  const params = new URLSearchParams(location.search);
+  if (params.has("id")) {
+    // Only load the discussion code when a member opens a single product.
+    document.getElementById("catalog").hidden = true;
+    document.getElementById("productDetail").hidden = false;
+    try {
+      const { loadProduct } = await import("./detail.js");
+      await loadProduct(params.get("id"));
+    } catch (error) {
+      document.getElementById("detailStatus").textContent = error.message;
+    }
+  } else {
+    loadProducts();
+  }
 });
-
-// =============================================================
-// TODO: Implement this function to create a comment
-// This function should:
-// 1. Read the review ID and comment text from the form
-// 2. Send a POST request to /api/comment/create
-// 3. Display a success or error message
-// =============================================================
-function createComment(reviewId) {
-  // TODO: Students to implement this function
-}
-
-// =============================================================
-// TODO: Implement this function to delete a comment
-// This function should:
-// 1. Read the comment ID from the form
-// 2. Send a DELETE request to /api/comment/delete
-// 3. Display a success or error message
-// =============================================================
-function deleteComment(commentId) {
-  // TODO: Students to implement this function
-}
 
 async function loadProducts() {
   const token = localStorage.getItem("token");
@@ -82,6 +73,7 @@ function renderProducts(products) {
             <span class="product-price">S$${parseFloat(p.unitPrice).toFixed(2)}</span>
             <span class="product-stock ${stockClass}">${stockLabel}</span>
           </div>
+          <a class="view-reviews" href="/product/retrieve/?id=${p.id}">View reviews (${p.reviewCount})</a>
           <button class="btn-review" onclick="goToReview(${p.id}, '${encodeURIComponent(p.name)}')">
             ✍️ Write a Review
           </button>
@@ -95,6 +87,8 @@ function filterProducts() {
   const category = document.getElementById("categoryFilter").value;
   const sort = document.getElementById("sortFilter").value;
 
+  // filter() creates a separate array, so sorting these results preserves
+  // the original product order for the next search.
   let filtered = allProducts.filter((p) => {
     const matchSearch =
       p.name.toLowerCase().includes(search) ||

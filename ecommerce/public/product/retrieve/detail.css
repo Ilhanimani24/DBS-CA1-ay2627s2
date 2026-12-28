@@ -1,0 +1,61 @@
+.view-reviews, .back-link, .text-action {
+  color: #125e91;
+  font-weight: 600;
+  text-decoration: none;
+}
+.view-reviews { text-align: center; padding: .6rem; margin-bottom: .35rem; font-size: .9rem; }
+.view-reviews:hover, .back-link:hover, .text-action:hover { text-decoration: underline; }
+.product-detail { max-width: 54rem; line-height: 1.5; overflow-wrap: anywhere; }
+.back-link { display: inline-block; margin-bottom: 1rem; }
+.discussion-heading, .review-heading, .comment-actions {
+  display: flex;
+  align-items: center;
+  gap: .5rem 1rem;
+  flex-wrap: wrap;
+}
+.discussion-heading { justify-content: space-between; margin: 1.5rem 0 1rem; }
+.product-detail .btn-review { width: auto; padding: .7rem 1.1rem; }
+.discussion {
+  /* Leave room for the sticky navigation when My Reviews jumps to this card. */
+  scroll-margin-top: 5rem;
+  background: white;
+  border: 1px solid #dce5eb;
+  border-radius: 12px;
+  padding: clamp(1rem, 4vw, 2rem);
+  margin-bottom: 1.25rem;
+}
+.discussion.selected-review { border-color: #1b6ca8; }
+.reviewer { font-size: 1.1rem; }
+.stars { color: #905600; font-weight: 600; }
+.last-updated { margin-left: auto; }
+.last-updated, .author-note, .comment-list em { color: #536574; }
+.review-content, .comment-list p { white-space: pre-wrap; margin-top: .3rem; }
+.comment-count { border-top: 1px solid #dce5eb; margin-top: 1rem; padding: 1rem 0 .5rem; }
+.comment-list, .comment-list ol { list-style: none; font-size: .94rem; }
+.comment-list li { padding: .5rem 0; }
+.comment-list ol { border-left: 2px solid #c7dce7; padding-left: 1.15rem; margin-top: .25rem; }
+/* Stop adding indentation after three reply levels. Deeper replies stay nested in the HTML. */
+.comment-list ol ol ol ol { border: 0; padding-left: 0; }
+.text-action { background: none; border: 0; font-size: .9rem; cursor: pointer; padding: .45rem 0; }
+.text-action + .text-action { margin-left: 1.1rem; }
+.delete-comment { color: #a0202e; }
+.comment-form { margin-top: .6rem; }
+.comment-label, .author-note, .comment-status { font-size: .92rem; }
+.comment-label { font-weight: 600; }
+.comment-form textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #9baebb;
+  border-radius: 6px;
+  resize: vertical;
+  font: inherit;
+  padding: .6rem;
+  margin: .4rem 0 .75rem;
+}
+.comment-status:not(:empty) { margin-top: .8rem; font-weight: 600; }
+@media (max-width: 540px) {
+  .product-detail { padding: 1.2rem .85rem; }
+  .discussion { scroll-margin-top: 9rem; }
+  .last-updated { margin-left: 0; width: 100%; }
+  .comment-list ol { padding-left: .7rem; }
+}
