@@ -1,8 +1,8 @@
--- Run once in the seeded CA1 database.
+-- Run after seeding the CA1 database. Re-running keeps existing reviews and comments.
 BEGIN;
 
 -- One member can review many products. Repeat purchases qualify for the same review.
-CREATE TABLE public.review (
+CREATE TABLE IF NOT EXISTS public.review (
     id SERIAL PRIMARY KEY,
     member_id INTEGER NOT NULL REFERENCES public.member(id),
     product_id INTEGER NOT NULL REFERENCES public.product(id),
@@ -13,7 +13,7 @@ CREATE TABLE public.review (
 );
 
 -- A top-level comment has no parent. A reply must belong to its parent's review.
-CREATE TABLE public.comment (
+CREATE TABLE IF NOT EXISTS public.comment (
     id SERIAL PRIMARY KEY,
     review_id INTEGER NOT NULL REFERENCES public.review(id) ON DELETE CASCADE,
     member_id INTEGER NOT NULL REFERENCES public.member(id),
@@ -24,7 +24,7 @@ CREATE TABLE public.comment (
     FOREIGN KEY (review_id, parent_id) REFERENCES public.comment(review_id, id)
 );
 
-CREATE FUNCTION public.create_review(
+CREATE OR REPLACE FUNCTION public.create_review(
     p_member_id INTEGER, p_product_id INTEGER, p_rating INTEGER, p_review_text TEXT
 ) RETURNS INTEGER AS $$
 DECLARE
@@ -65,7 +65,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE FUNCTION public.get_reviews(p_member_id INTEGER)
+CREATE OR REPLACE FUNCTION public.get_reviews(p_member_id INTEGER)
 RETURNS TABLE (id INTEGER, product_id INTEGER, product_name VARCHAR, rating INTEGER,
                review_text TEXT, updated_at TIMESTAMPTZ) AS $$
 BEGIN
@@ -80,5 +80,51 @@ BEGIN
         ORDER BY r.updated_at DESC, r.id DESC;
 END;
 $$ LANGUAGE plpgsql STABLE;
+
+CREATE OR REPLACE FUNCTION public.update_review(
+    p_member_id INTEGER, p_review_id INTEGER, p_rating INTEGER, p_review_text TEXT
+) RETURNS INTEGER AS $$
+BEGIN
+    IF p_review_id IS NULL OR p_review_id <= 0 THEN
+        RAISE EXCEPTION 'Choose a review to update.';
+    END IF;
+    IF p_rating IS NULL OR p_rating NOT BETWEEN 1 AND 5 THEN
+        RAISE EXCEPTION 'Choose a rating from 1 to 5.';
+    END IF;
+    IF p_review_text IS NULL OR p_review_text !~ '[^[:space:]]' THEN
+        RAISE EXCEPTION 'Enter some review text.';
+    END IF;
+
+    -- Check ownership in the same statement that changes the review.
+    UPDATE public.review
+       SET rating = p_rating, review_text = btrim(p_review_text), updated_at = CURRENT_TIMESTAMP
+     WHERE id = p_review_id AND member_id = p_member_id;
+
+    -- Give the same response for a missing review and one owned by another member.
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'This review is not in My Reviews.' USING ERRCODE = 'P0002';
+    END IF;
+    RETURN p_review_id;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION public.delete_review(
+    p_member_id INTEGER, p_review_id INTEGER
+) RETURNS INTEGER AS $$
+BEGIN
+    IF p_review_id IS NULL OR p_review_id <= 0 THEN
+        RAISE EXCEPTION 'Choose a review to delete.';
+    END IF;
+
+    -- ON DELETE CASCADE removes all comments and replies for this review only.
+    DELETE FROM public.review
+     WHERE id = p_review_id AND member_id = p_member_id;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'This review is not in My Reviews.' USING ERRCODE = 'P0002';
+    END IF;
+    RETURN p_review_id;
+END;
+$$ LANGUAGE plpgsql;
 
 COMMIT;
