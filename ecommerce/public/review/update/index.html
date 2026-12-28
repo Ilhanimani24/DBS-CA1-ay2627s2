@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update Review · HydroMax Shop</title>
+  <link rel="stylesheet" href="/product/retrieve/style.css">
+  <link rel="stylesheet" href="/review/review.css">
+  <link rel="stylesheet" href="/shared/navbar.css">
+  <script defer src="/shared/navbar.js"></script>
+  <script type="module" src="/review/update/script.js"></script>
+</head>
+<body>
+  <nav class="navbar" aria-label="Shop"></nav>
+  <header class="page-header"><h1>Update Review</h1></header>
+  <main class="main-content review-layout">
+    <p class="review-status" id="status" role="status">Loading review…</p>
+    <a id="back" href="/review/retrieve/all/" hidden>Back to My Reviews</a>
+    <form class="review-form review-panel" id="reviewForm" hidden>
+      <div>
+        <h2 id="productName"></h2>
+        <small id="reviewId"></small>
+      </div>
+      <label>Rating
+        <select id="rating" required>
+          <option value="1">1 star</option><option value="2">2 stars</option>
+          <option value="3">3 stars</option><option value="4">4 stars</option>
+          <option value="5">5 stars</option>
+        </select>
+      </label>
+      <label>Review text <textarea id="reviewText" rows="5" required></textarea></label>
+      <div class="review-actions">
+        <button type="submit" class="btn-review" id="submitReview">Save changes</button>
+        <a class="cancel" href="/review/retrieve/all/">Cancel</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

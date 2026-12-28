@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete Review · HydroMax Shop</title>
+  <link rel="stylesheet" href="/product/retrieve/style.css">
+  <link rel="stylesheet" href="/review/review.css">
+  <link rel="stylesheet" href="/shared/navbar.css">
+  <script defer src="/shared/navbar.js"></script>
+  <script type="module" src="/review/delete/script.js"></script>
+</head>
+<body>
+  <nav class="navbar" aria-label="Shop"></nav>
+  <header class="page-header"><h1>Delete Review</h1></header>
+  <main class="main-content review-layout">
+    <p class="review-status" id="status" role="status">Loading review…</p>
+    <a id="back" href="/review/retrieve/all/" hidden>Back to My Reviews</a>
+    <form class="review-form review-panel" id="reviewForm" hidden>
+      <div>
+        <h2 id="productName"></h2>
+        <p id="rating"></p>
+        <p id="reviewText"></p>
+        <small id="reviewId"></small>
+      </div>
+      <p class="delete-warning" id="warning">Deleting this review also removes all its comments and replies. You can’t undo this.</p>
+      <div class="review-actions">
+        <button type="submit" class="btn-review btn-delete" id="submitReview" aria-describedby="warning">Delete review</button>
+        <a class="cancel" href="/review/retrieve/all/">Cancel</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
