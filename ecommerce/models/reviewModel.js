@@ -14,4 +14,15 @@ async function getReviews(memberId) {
   return result.rows;
 }
 
-module.exports = { createReview, getReviews };
+async function updateReview(memberId, reviewId, rating, reviewText) {
+  const result = await query("SELECT public.update_review($1, $2, $3, $4) AS id",
+    [memberId, reviewId, rating, reviewText]);
+  return result.rows[0].id;
+}
+
+async function deleteReview(memberId, reviewId) {
+  const result = await query("SELECT public.delete_review($1, $2) AS id", [memberId, reviewId]);
+  return result.rows[0].id;
+}
+
+module.exports = { createReview, getReviews, updateReview, deleteReview };

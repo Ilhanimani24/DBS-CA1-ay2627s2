@@ -1,21 +1,18 @@
 const reviewModel = require("../models/reviewModel");
 
+// Pass missing or non-text values to PostgreSQL as NULL so the database can
+// report a validation error instead of storing a JSON object as review text.
+function readReviewText(body) {
+  return typeof body.reviewText === "string" ? body.reviewText : null;
+}
+
 async function createReview(req, res, next) {
   try {
-    const { productId, rating, reviewText } = req.body;
+    const { productId, rating } = req.body;
     // The form supplies the review details. The verified login token identifies its author.
-    const id = await reviewModel.createReview(req.user.id, productId, rating, reviewText);
+    const id = await reviewModel.createReview(req.user.id, productId, rating, readReviewText(req.body));
     res.status(201).json({ success: true, id });
   } catch (err) {
-    // PostgreSQL uses P0001 for the messages raised by create_review,
-    // such as the completed-purchase rule. Show that reason on the form.
-    if (err.code === "P0001") {
-      return res.status(400).json({ success: false, message: err.message });
-    }
-    // These codes cover input PostgreSQL cannot read as an integer or fit into one.
-    if (err.code === "22P02" || err.code === "22003") {
-      return res.status(400).json({ success: false, message: "Product ID and rating must be whole numbers in range." });
-    }
     next(err);
   }
 }
@@ -30,4 +27,23 @@ async function getReviews(req, res, next) {
   }
 }
 
-module.exports = { createReview, getReviews };
+async function updateReview(req, res, next) {
+  try {
+    const { reviewId, rating } = req.body;
+    const id = await reviewModel.updateReview(req.user.id, reviewId, rating, readReviewText(req.body));
+    res.json({ success: true, id });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function deleteReview(req, res, next) {
+  try {
+    const id = await reviewModel.deleteReview(req.user.id, req.body.reviewId);
+    res.json({ success: true, id });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { createReview, getReviews, updateReview, deleteReview };
