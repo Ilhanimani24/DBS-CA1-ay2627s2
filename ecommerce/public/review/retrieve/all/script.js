@@ -29,10 +29,17 @@ async function loadReviews() {
       details.textContent = `Review #${review.id} · Last updated ${new Date(review.updatedAt).toLocaleString()}`;
       const actions = document.createElement("div");
       actions.className = "review-actions";
-      actions.append(reviewLink(review, "Update"), reviewLink(review, "Delete"));
+      // The query selects the product. The #review fragment tells detail.js
+      // which discussion to highlight once all the reviews have loaded.
+      const discussion = document.createElement("a");
+      discussion.href = `/product/retrieve/?id=${review.productId}#review-${review.id}`;
+      discussion.className = "discussion-link";
+      discussion.textContent = "View comments";
+      actions.append(reviewLink(review, "Update"), reviewLink(review, "Delete"), discussion);
       card.append(title, rating, body, details, actions);
       list.append(card);
     }
+    // Show the update or deletion confirmation once, even after the page redirect.
     const message = sessionStorage.getItem("reviewMessage") || "";
     sessionStorage.removeItem("reviewMessage");
     const empty = reviews.length ? "" : "You haven’t reviewed any products yet.";
