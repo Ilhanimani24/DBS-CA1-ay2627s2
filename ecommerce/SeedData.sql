@@ -12,20 +12,20 @@ SELECT setval('public.member_role_id_seq', 2, true);
 -- Passwords are bcrypt hashes of 'Password1!'
 -- ============================================
 INSERT INTO public.member (id, username, email, dob, password, role, gender) VALUES
-(1,  'admin',        'admin@shop.com',        '1985-03-15', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, 'M'),
-(2,  'johnsmith',    'john@example.com',      '1995-06-20', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'M'),
-(3,  'janetaylor',   'jane@example.com',      '1998-11-05', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'F'),
-(4,  'mikewong',     'mike@example.com',      '1990-02-28', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'M'),
-(5,  'sarahlee',     'sarah@example.com',     '2000-07-14', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'F'),
-(6,  'davidtan',     'david@example.com',     '1993-09-30', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'M'),
-(7,  'emilychua',    'emily@example.com',     '1997-04-18', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'F'),
-(8,  'ryanng',       'ryan@example.com',      '1988-12-01', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'M'),
-(9,  'lisamei',      'lisa@example.com',      '2002-08-22', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'F'),
-(10, 'tomkoh',       'tom@example.com',       '1991-01-10', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'M'),
-(11, 'nancylim',     'nancy@example.com',     '1996-05-25', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'F'),
-(12, 'kevinoh',      'kevin@example.com',     '1983-10-08', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'M'),
-(13, 'gracetan',     'grace@example.com',     '1999-03-17', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'F'),
-(14, 'bennylow',     'benny@example.com',     '1987-07-04', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 2, 'M');
+(1,  'admin',        'admin@shop.com',        '1985-03-15', '$2b$10$rliL2L7XwYvwwrMJpZNgPetMQmXvAFnMJmH7/DCdMFN5QsUr7x5Ie', 1, 'M'),
+(2,  'johnsmith',    'john@example.com',      '1995-06-20', '$2b$10$cxZtdJYV1irQ9RMT3/VbjuVUirogaQHT5WlH7W5BWx3I/5FKEkaKi', 2, 'M'),
+(3,  'janetaylor',   'jane@example.com',      '1998-11-05', '$2b$10$SsNNAw4/btMX5EKFQJYOZ.oZZuLSkLi9kkOKZUab/8roKEYdnCeBu', 2, 'F'),
+(4,  'mikewong',     'mike@example.com',      '1990-02-28', '$2b$10$zUMH1LJSD/ADRzAluukG/Ojh0O5tIXipLtmVk9Qte5Mp19WM2L9K2', 2, 'M'),
+(5,  'sarahlee',     'sarah@example.com',     '2000-07-14', '$2b$10$FtDCWPE0uoFikFVPfiJJAulZnjbddgWQlGUGZc05YF06DONvIuIQS', 2, 'F'),
+(6,  'davidtan',     'david@example.com',     '1993-09-30', '$2b$10$LAhNEwmckNPTBL0Fbw7FGedBskxo75PJwXYKviyhzkwKBv3M/rIj6', 2, 'M'),
+(7,  'emilychua',    'emily@example.com',     '1997-04-18', '$2b$10$GdlJI55e/Wnz8r/OvZoeHe5qH.ZeYZgxC.5b4lk08VTuOr6TWLoLK', 2, 'F'),
+(8,  'ryanng',       'ryan@example.com',      '1988-12-01', '$2b$10$jA.k.BkjPmTUWQabjpHDfu9DPf99Hkn6I.ImgmVr6SP9qr5Wt2zla', 2, 'M'),
+(9,  'lisamei',      'lisa@example.com',      '2002-08-22', '$2b$10$N7JzV4LIsrGKwMOOplVA0eicLyFx4JVg.xscp3eIiy8KWkSmBiOIO', 2, 'F'),
+(10, 'tomkoh',       'tom@example.com',       '1991-01-10', '$2b$10$9NyJ6Qo1hpdoFr1bwfa4s.OZYs/aHZMdul8a4lAkImrdjpGlf2Vgi', 2, 'M'),
+(11, 'nancylim',     'nancy@example.com',     '1996-05-25', '$2b$10$lZwimOiGLcKsyTi/lzw96eR6PMhAiYCTtQi/ce6tpLxjOq54CM5eK', 2, 'F'),
+(12, 'kevinoh',      'kevin@example.com',     '1983-10-08', '$2b$10$ccPEgGYyLe8NubR6Y1DLIOwAFby9zoEYVqHdcvCzdGuw6h4tAZy3K', 2, 'M'),
+(13, 'gracetan',     'grace@example.com',     '1999-03-17', '$2b$10$EX8i.FwkM/OFwAe4Mdkw/eccmqEJQsJ7QcFQhtdw/1DOt/GLtd.iW', 2, 'F'),
+(14, 'bennylow',     'benny@example.com',     '1987-07-04', '$2b$10$1nF0FQ6PjVtwcpho3z9oP.L9NFuP9jvMYb5FlrPoCAxOSX3XTO50W', 2, 'M');
 
 SELECT setval('public.member_id_seq', 14, true);
 
