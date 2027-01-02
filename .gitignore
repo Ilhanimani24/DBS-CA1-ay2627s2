@@ -7,3 +7,6 @@ node_modules/
 !.env.example
 !.env.sample
 !.env.template
+
+# Local reports and diagrams
+/docs/
